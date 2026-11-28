@@ -2284,10 +2284,10 @@
                          в `app/Support/`, а не копируется ещё раз. --}}
                     <div class="flex flex-wrap gap-7">
                         @foreach ($leadContacts as $contact)
-                            <div>
+                            <div class="min-w-0 max-w-full">
                                 <div class="mb-1.5 text-xs tracking-[0.1em] text-ink-muted uppercase">{{ $contact['label'] }}</div>
 
-                                <div class="font-display text-base font-semibold text-accent">{{ $contact['value'] }}</div>
+                                <div class="font-display text-base font-semibold text-accent wrap-anywhere">{{ $contact['value'] }}</div>
                             </div>
                         @endforeach
                     </div>

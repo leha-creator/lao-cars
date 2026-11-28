@@ -35,9 +35,9 @@
 <section
     id="lead-form"
     @class([
-        'px-5 py-16 lg:px-8 lg:py-24',
-        'theme-light' => ! $twoColumn,
-        'relative overflow-hidden bg-page-alt lg:py-30' => $twoColumn,
+        'lg:px-8',
+        'theme-light px-5 py-16 lg:py-24' => ! $twoColumn,
+        'relative overflow-hidden bg-page-alt pt-16 sm:px-5 sm:pb-16 lg:py-30' => $twoColumn,
     ])
 >
     @if ($background !== null)
@@ -59,10 +59,10 @@
 
     <div @class([
         'relative mx-auto max-w-page',
-        'grid items-start gap-12 lg:grid-cols-2 lg:gap-20' => $twoColumn,
+        'grid grid-cols-1 items-start gap-8 sm:gap-12 lg:grid-cols-2 lg:gap-20' => $twoColumn,
     ])>
         @if ($twoColumn)
-            <div>
+            <div class="min-w-0 px-4 sm:px-0">
                 @if ($eyebrow !== null)
                     <div class="mb-4 text-[13px] tracking-[0.2em] text-accent uppercase">{{ $eyebrow }}</div>
                 @endif
@@ -109,9 +109,9 @@
              странице соседствует с белыми карточками контактов и категорий.
              Третий оттенок на экране здесь появлялся ровно из-за этого. --}}
         <div @class([
-            'rounded-[20px] border border-line p-6 lg:p-9',
-            'mx-auto max-w-2xl bg-surface' => ! $twoColumn,
-            'bg-page/50' => $twoColumn,
+            'min-w-0 border-line lg:p-9',
+            'mx-auto max-w-2xl rounded-[20px] border bg-surface p-6' => ! $twoColumn,
+            'bg-page/50 px-4 py-6 sm:rounded-[20px] sm:border sm:p-6' => $twoColumn,
         ])>
             {{-- Заголовок карточки при заданном `heading` не выводится:
                  иначе это второй H2 подряд про одно и то же. Форма

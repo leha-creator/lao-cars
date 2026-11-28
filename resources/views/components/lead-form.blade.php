@@ -130,7 +130,7 @@
             name="name"
             value="{{ old('name') }}"
             required
-            class="rounded-field border border-line-strong bg-page px-4.5 py-4 text-[15px] transition-colors focus:border-accent/70 focus:outline-none"
+            class="lead-field"
         >
         @error('name')
             <span data-server-error class="text-sm text-danger">{{ $message }}</span>
@@ -145,7 +145,7 @@
             name="phone"
             value="{{ old('phone') }}"
             required
-            class="rounded-field border border-line-strong bg-page px-4.5 py-4 text-[15px] transition-colors focus:border-accent/70 focus:outline-none"
+            class="lead-field"
         >
         @error('phone')
             <span data-server-error class="text-sm text-danger">{{ $message }}</span>
@@ -159,7 +159,7 @@
             type="email"
             name="email"
             value="{{ old('email') }}"
-            class="rounded-field border border-line-strong bg-page px-4.5 py-4 text-[15px] transition-colors focus:border-accent/70 focus:outline-none"
+            class="lead-field"
         >
         @error('email')
             <span data-server-error class="text-sm text-danger">{{ $message }}</span>
@@ -199,7 +199,7 @@
             <select
                 name="source_id"
                 id="lead-service"
-                class="rounded-field border border-line-strong bg-page px-4.5 py-4 text-[15px] transition-colors focus:border-accent/70 focus:outline-none"
+                class="lead-field"
             >
                 <option value="">Нужна консультация</option>
 
@@ -233,7 +233,7 @@
         </label>
     @endif
 
-    <div class="grid gap-4 sm:grid-cols-2">
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <label class="flex flex-col gap-1.5">
             <span class="text-sm font-medium text-ink-muted">Удобный способ связи</span>
             {{-- Нативный `select` на тёмном фоне читается благодаря
@@ -241,7 +241,7 @@
                  браузер красит выпадающий список по светлой схеме. --}}
             <select
                 name="contact_method"
-                class="rounded-field border border-line-strong bg-page px-4.5 py-4 text-[15px] transition-colors focus:border-accent/70 focus:outline-none"
+                class="lead-field"
             >
                 <option value="">Не важно</option>
                 @foreach (App\Enums\ContactMethod::options() as $value => $label)
@@ -258,7 +258,7 @@
             <span class="text-sm font-medium text-ink-muted">Удобное время звонка</span>
             <select
                 name="preferred_time"
-                class="rounded-field border border-line-strong bg-page px-4.5 py-4 text-[15px] transition-colors focus:border-accent/70 focus:outline-none"
+                class="lead-field"
             >
                 <option value="">Не важно</option>
                 @foreach (App\Enums\PreferredTime::options() as $value => $label)
@@ -275,14 +275,14 @@
     @if ($parts)
         {{-- Поля подбора запчасти: по ним заявка отличается от прочих
              (`Lead::isPartsRequest()`), а не источником. --}}
-        <div class="grid gap-4 sm:grid-cols-2">
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <label class="flex flex-col gap-1.5">
                 <span class="text-sm font-medium text-ink-muted">Марка автомобиля</span>
                 <input
                     type="text"
                     name="part_brand"
                     value="{{ old('part_brand') }}"
-                    class="rounded-field border border-line-strong bg-page px-4.5 py-4 text-[15px] transition-colors focus:border-accent/70 focus:outline-none"
+                    class="lead-field"
                 >
                 @error('part_brand')
                     <span data-server-error class="text-sm text-danger">{{ $message }}</span>
@@ -296,7 +296,7 @@
                     type="text"
                     name="part_model"
                     value="{{ old('part_model') }}"
-                    class="rounded-field border border-line-strong bg-page px-4.5 py-4 text-[15px] transition-colors focus:border-accent/70 focus:outline-none"
+                    class="lead-field"
                 >
                 @error('part_model')
                     <span data-server-error class="text-sm text-danger">{{ $message }}</span>
@@ -315,7 +315,7 @@
                 name="part_vin"
                 value="{{ old('part_vin') }}"
                 maxlength="17"
-                class="rounded-field border border-line-strong bg-page px-4.5 py-4 text-[15px] transition-colors focus:border-accent/70 focus:outline-none"
+                class="lead-field"
             >
             @error('part_vin')
                 <span data-server-error class="text-sm text-danger">{{ $message }}</span>
@@ -329,7 +329,7 @@
         <textarea
             name="message"
             rows="4"
-            class="resize-y rounded-field border border-line-strong bg-page px-4.5 py-4 text-[15px] transition-colors focus:border-accent/70 focus:outline-none"
+            class="resize-y lead-field"
         >{{ old('message') }}</textarea>
         @error('message')
             <span data-server-error class="text-sm text-danger">{{ $message }}</span>
@@ -383,7 +383,7 @@
             value="1"
             required
             @checked(old('consent'))
-            class="mt-0.5 size-4.5 shrink-0 rounded-[5px] border border-line-strong bg-page accent-accent-solid"
+            class="mt-0.5 size-5 shrink-0 sm:size-4.5 rounded-[5px] border border-line-strong bg-page accent-accent-solid"
         >
 
         <div class="flex flex-col gap-1.5">
@@ -435,7 +435,7 @@
     <button
         type="submit"
         x-bind:disabled="sending"
-        class="mt-1.5 rounded-full bg-accent-solid py-4.5 text-[15px] font-semibold tracking-[0.02em] text-on-accent transition hover:-translate-y-0.5 hover:bg-accent-hover disabled:pointer-events-none disabled:opacity-60"
+        class="mt-1.5 min-h-12 w-full rounded-full bg-accent-solid px-4 py-3 sm:py-4.5 text-[15px] font-semibold tracking-[0.02em] text-on-accent transition hover:-translate-y-0.5 hover:bg-accent-hover disabled:pointer-events-none disabled:opacity-60"
     >{{ $submit }}</button>
 </form>
 
