@@ -1,4 +1,4 @@
-<section
+<aside
     id="analytics-consent"
     aria-labelledby="analytics-consent-title"
     x-data="analyticsConsent"
@@ -13,7 +13,7 @@
     <p class="mt-2 text-sm text-ink-muted">
         С вашего разрешения Яндекс Метрика использует cookie для анализа посещений,
         а Вебвизор записывает взаимодействия со страницами. Вы можете отказаться и пользоваться сайтом.
-        Подробнее — в <a href="{{ route('privacy.index') }}" class="underline">политике обработки персональных данных</a>.
+        Условия описаны в <a href="{{ route('privacy.index') }}" class="underline">политике обработки персональных данных</a>.
     </p>
     <div class="mt-4 flex flex-wrap gap-3">
         @foreach (['granted' => 'Разрешить аналитику', 'denied' => 'Отказаться'] as $choice => $label)
@@ -22,4 +22,4 @@
             </button>
         @endforeach
     </div>
-</section>
+</aside>
