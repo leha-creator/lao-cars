@@ -130,6 +130,9 @@
                  отдельный документ, и найти его текст посетитель должен
                  без формы заявки перед глазами. --}}
             <div class="flex flex-col gap-2 sm:flex-row sm:gap-6">
+                <button type="button" aria-controls="analytics-consent" x-data x-cloak x-on:click="$dispatch('analytics-settings')" class="text-start transition-colors hover:text-accent">
+                    Настройки cookie
+                </button>
                 <a href="{{ route('consent.index') }}" class="transition-colors hover:text-accent">
                     Согласие на обработку персональных данных
                 </a>

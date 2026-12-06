@@ -97,7 +97,7 @@
     action="{{ route('leads.store') }}"
     x-data="leadForm()"
     x-on:submit.prevent="submit($event)"
-    class="flex flex-col gap-4"
+    class="ym-hide-content flex flex-col gap-4"
 >
     @csrf
 

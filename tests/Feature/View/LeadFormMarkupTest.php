@@ -39,6 +39,10 @@ beforeEach(function (): void {
     enableLeadForms();
 });
 
+it('masks the entire lead form in webvisor', function () {
+    expect(Blade::render('<x-lead-form />'))->toMatch('/<form\b[^>]*class="[^"]*\bym-hide-content\b/');
+});
+
 it('keeps the form a plain post form that works without javascript', function () {
     $html = Blade::render('<x-lead-form />');
 

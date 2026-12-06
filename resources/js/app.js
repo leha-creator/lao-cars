@@ -2,6 +2,7 @@ import Alpine from 'alpinejs';
 import collapse from '@alpinejs/collapse';
 
 import leadForm from './lead-form';
+import analyticsConsent from './analytics-consent';
 import photoLightbox from './photo-lightbox';
 
 // Статические изображения вёрстки (логотип) попадают в манифест Vite через
@@ -26,8 +27,8 @@ import.meta.glob(['../images/**'], { eager: true });
 // подключает: смешивать их не нужно.
 window.Alpine = Alpine;
 
-// Единственная регистрация `Alpine.data()` в проекте, и живёт она здесь
-// вынужденно. Правило `RULES.md` запрещает регистрацию из `@push('scripts')`
+// Компоненты регистрируются до старта Alpine.
+// Правило `RULES.md` запрещает регистрацию из `@push('scripts')`
 // — пушнутый скрипт исполняется либо раньше этого модуля, либо уже после
 // `Alpine.start()`, и оба варианта ломаются молча. Регистрация ДО старта,
 // то есть в этом файле, отрабатывает всегда.
@@ -37,6 +38,7 @@ window.Alpine = Alpine;
 // обработчик отправки формы заявки с разбором четырёх кодов ответа
 // и просмотр фотографии с зумом, перетаскиванием и ловушкой фокуса.
 Alpine.data('leadForm', leadForm);
+Alpine.data('analyticsConsent', analyticsConsent);
 Alpine.data('photoLightbox', photoLightbox);
 
 // `x-collapse` — раскрытие подробного описания услуги (веха 4.13).

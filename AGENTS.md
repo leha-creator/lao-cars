@@ -229,10 +229,12 @@ laocars/
 │   │                         # фолбэк: стоят, пока снимок не выбран
 │   │                         # в настройках сайта (SiteBackgrounds)
 │   ├── js/app.js             # Alpine.js + glob статики вёрстки
+│   ├── js/analytics-consent.js # Выбор посетителя в localStorage, запуск
+│   │                         # и остановка счётчика Яндекс Метрики
 │   └── views/
 │       ├── layouts/app.blade.php  # Каркас: SEO-секции, @fonts, шапка,
 │       │                     # подвал, above-header — бегущая строка главной
-│       ├── components/       # lead-form, lead-section, car-card,
+│       ├── components/       # analytics-consent (баннер), lead-form, lead-section, car-card,
 │       │                     # page-heading, site-header, site-footer;
 │       │                     # ui/ (icon, modal), services/ (card, details),
 │       │                     # parts/ (hero — первый экран запчастей,
