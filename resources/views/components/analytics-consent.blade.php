@@ -11,13 +11,16 @@
 >
     <h2 x-ref="title" tabindex="-1" id="analytics-consent-title" class="text-lg font-semibold">Аналитические cookie</h2>
     <p class="mt-2 text-sm text-ink-muted">
-        С вашего разрешения Яндекс Метрика использует cookie для анализа посещений,
-        а Вебвизор записывает взаимодействия со страницами. Вы можете отказаться и пользоваться сайтом.
-        Условия описаны в <a href="{{ route('privacy.index') }}" class="underline">политике обработки персональных данных</a>.
+        Разрешить cookie для анализа посещений сайта?
+        <a href="{{ route('privacy.index') }}" class="underline">Политика обработки данных</a>
     </p>
     <div class="mt-4 flex flex-wrap gap-3">
         @foreach (['granted' => 'Разрешить аналитику', 'denied' => 'Отказаться'] as $choice => $label)
-            <button type="button" x-on:click="save('{{ $choice }}')" class="rounded-full border border-line-strong px-4 py-2 text-sm font-semibold hover:border-accent">
+            <button type="button" x-on:click="save('{{ $choice }}')" @class([
+                'cursor-pointer rounded-full border px-4 py-2 text-sm font-semibold transition-colors',
+                'border-transparent bg-accent-solid text-on-accent hover:bg-accent-hover' => $choice === 'granted',
+                'border-line-loud bg-surface text-ink hover:bg-line' => $choice === 'denied',
+            ])>
                 {{ $label }}
             </button>
         @endforeach
