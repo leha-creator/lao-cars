@@ -1,5 +1,6 @@
 const preferenceKey = 'laocars.analytics.v1';
 const counterId = 114869686;
+const mailCounterId = '3825464';
 
 function readChoice() {
     try {
@@ -13,6 +14,7 @@ export default function analyticsConsent() {
     let script;
     let ready = false;
     let active = false;
+    let mailScript;
 
     return {
         open: false,
@@ -41,9 +43,12 @@ export default function analyticsConsent() {
             if (choice !== 'granted') {
                 if (active) window.ym(counterId, 'destruct');
                 active = false;
+                // Перезагрузка завершает работу уже загруженного кода Top.Mail.Ru.
+                if (mailScript) window.location.reload();
                 return;
             }
 
+            this.startMailCounter();
             if (ready) {
                 this.startCounter();
                 return;
@@ -66,6 +71,27 @@ export default function analyticsConsent() {
             };
             script.src = 'https://mc.yandex.ru/metrika/tag.js?id=' + counterId;
             document.head.append(script);
+        },
+
+        startMailCounter() {
+            if (mailScript) return;
+
+            const start = Date.now();
+            window._tmr ||= [];
+            mailScript = document.createElement('script');
+            mailScript.id = 'tmr-code';
+            mailScript.async = true;
+            mailScript.src = 'https://top-fwz1.mail.ru/js/code.js';
+            mailScript.onload = () => {
+                if (this.choice === 'granted') {
+                    window._tmr.push({ id: mailCounterId, type: 'pageView', start });
+                }
+            };
+            mailScript.onerror = () => {
+                mailScript.remove();
+                mailScript = null;
+            };
+            document.head.append(mailScript);
         },
 
         startCounter() {

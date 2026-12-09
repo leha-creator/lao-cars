@@ -230,7 +230,7 @@ laocars/
 │   │                         # в настройках сайта (SiteBackgrounds)
 │   ├── js/app.js             # Alpine.js + glob статики вёрстки
 │   ├── js/analytics-consent.js # Выбор посетителя в localStorage, запуск
-│   │                         # и остановка счётчика Яндекс Метрики
+│   │                         # и остановка Яндекс Метрики и Top.Mail.Ru
 │   └── views/
 │       ├── layouts/app.blade.php  # Каркас: SEO-секции, @fonts, шапка,
 │       │                     # подвал, above-header — бегущая строка главной
